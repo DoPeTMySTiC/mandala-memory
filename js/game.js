@@ -2,7 +2,7 @@
 const mandalas=['m01.jpg', 'm02.jpg', 'm03.jpg', 'm04.jpg', 'm05.jpg', 'm06.jpg', 'm07.jpg', 'm08.jpg', 'm09.jpg', 'm10.jpg', 'm11.jpg', 'm12.jpg', 'm13.jpg', 'm14.jpg', 'm15.jpg', 'm16.jpg', 'm17.jpg', 'm18.jpg'];
 let over=false,open=[],matched=0,turn=0,scores=[],lives=[],lock=false,combo=0,seconds=0,timer=null,paused=false,sound=false;
 const board=document.getElementById('board'),statusEl=document.getElementById('status');
-function beep(f=660){if(!sound)return;try{const c=new AudioContext(),o=c.createOscillator();o.frequency.value=f;o.connect(c.destination);o.start();o.stop(c.currentTime+.12)}catch(e){}}
+function beep(f=660){if(!sound)return;try{const c=new AudioContext(),o=c.createOscillator();o.frequency.value=f;const g=c.createGain();g.gain.value=.03;o.disconnect();o.connect(g);g.connect(c.destination);o.connect(c.destination);o.start();o.stop(c.currentTime+.12)}catch(e){}}
 function save(){const name=document.getElementById('name').value||'Guest';let d=JSON.parse(localStorage.getItem('mm')||'{}');d[name]=(d[name]||0)+Math.max(...scores,0);localStorage.setItem('mm',JSON.stringify(d));leader()}
 function leader(){let d=JSON.parse(localStorage.getItem('mm')||'{}');document.getElementById('leader').textContent='Leaderboard: '+Object.entries(d).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x.join(' ')).join(' · ')}
 document.getElementById('daily').textContent='Daily mandala: '+mandalas[new Date().getDate()%mandalas.length].replaceAll('_',' ').replace('.png','');leader();
@@ -12,7 +12,7 @@ deck.forEach(m=>{const b=document.createElement('button');b.className='card';b.d
 function update(){statusEl.textContent=`Player ${turn+1} · Score ${scores.join('/')} · Lives ${lives.join('/')} · Combo ${combo} · ${seconds}s`}
 function flip(b){if(over||paused||lock||b.classList.contains('matched')||open.includes(b))return;beep();const i=+b.dataset.m;b.innerHTML=`<img src="assets/mandalas/${mandalas[i]}"><img class="token" src="assets/dmtv.svg"><span class="label">${i+1}</span><span class="wm">DruiD MagicaL TribE</span>`;open.push(b);if(open.length<2)return;lock=true;
 if(open[0].dataset.m===open[1].dataset.m){open.forEach(x=>x.classList.add('matched'));combo++;scores[turn]+=10+combo*2;matched+=2;open=[];lock=false;beep(880);mathBonus();if(matched>=board.children.length){clearInterval(timer);save();statusEl.textContent='Stage complete! '+scores.join('/')}else update()}
-else setTimeout(()=>{open.forEach(x=>x.innerHTML='<img src="assets/logo.png">');open=[];combo=0;lives[turn]=Math.max(0,lives[turn]-1);if(lives[turn]===0)alert('Player '+(turn+1)+' out. Continue watching or Exit / Play again from launch.');turn=(turn+1)%scores.length;while(lives[turn]<=0&&lives.some(x=>x>0))turn=(turn+1)%scores.length;if(lives.every(x=>x<=0)){over=true;clearInterval(timer);save();statusEl.textContent='Game over'}else update();lock=false},800)}
+else setTimeout(()=>{open.forEach(x=>x.innerHTML='<img src="assets/logo.png">');open=[];combo=0;lives[turn]=Math.max(0,lives[turn]-1);if(lives[turn]===0)document.getElementById('modalText').textContent='Player '+(turn+1)+' out';document.getElementById('modal').hidden=false;turn=(turn+1)%scores.length;while(lives[turn]<=0&&lives.some(x=>x>0))turn=(turn+1)%scores.length;if(lives.every(x=>x<=0)){over=true;clearInterval(timer);save();statusEl.textContent='Game over'}else update();lock=false},800)}
 function makeMath(stage,diff){
  const level=(stage===36?3:stage===24?2:1)+(diff==='Hard'?1:diff==='Easy'?-1:0);
  const ops=level<=1?['+','-']:level===2?['+','-','x']:['+','-','x','/'];
@@ -34,3 +34,5 @@ document.getElementById('start').onclick=start;
 document.getElementById('pause').onclick=()=>{paused=!paused;statusEl.textContent=paused?'Paused':'';if(!paused)update()};
 const music=document.getElementById('music'),soundBtn=document.getElementById('sound');soundBtn.onclick=()=>{sound=!sound;soundBtn.textContent=sound?'🔊 Sound ON':'🔇 Sound OFF';soundBtn.setAttribute('aria-pressed',sound);if(sound){music.play().catch(()=>{sound=false;soundBtn.textContent='🔇 Sound OFF'})}else music.pause()};
 document.getElementById('share').onclick=()=>navigator.share?navigator.share({title:'Mandala Memory',text:'My score '+Math.max(...scores,0),url:location.href}):alert('Score '+Math.max(...scores,0));
+
+document.getElementById('again').onclick=()=>location.reload();document.getElementById('watch').onclick=()=>document.getElementById('modal').hidden=true;
