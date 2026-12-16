@@ -1,6 +1,6 @@
 
 const mandalas=['m01.jpg', 'm02.jpg', 'm03.jpg', 'm04.jpg', 'm05.jpg', 'm06.jpg', 'm07.jpg', 'm08.jpg', 'm09.jpg', 'm10.jpg', 'm11.jpg', 'm12.jpg', 'm13.jpg', 'm14.jpg', 'm15.jpg', 'm16.jpg', 'm17.jpg', 'm18.jpg'];
-let over=false,open=[],matched=0,turn=0,scores=[],lives=[],lock=false,combo=0,seconds=0,timer=null,paused=false,sound=true;
+let over=false,open=[],matched=0,turn=0,scores=[],lives=[],lock=false,combo=0,seconds=0,timer=null,paused=false,sound=false;
 const board=document.getElementById('board'),statusEl=document.getElementById('status');
 function beep(f=660){if(!sound)return;try{const c=new AudioContext(),o=c.createOscillator();o.frequency.value=f;o.connect(c.destination);o.start();o.stop(c.currentTime+.12)}catch(e){}}
 function save(){const name=document.getElementById('name').value||'Guest';let d=JSON.parse(localStorage.getItem('mm')||'{}');d[name]=(d[name]||0)+Math.max(...scores,0);localStorage.setItem('mm',JSON.stringify(d));leader()}
@@ -13,8 +13,24 @@ function update(){statusEl.textContent=`Player ${turn+1} · Score ${scores.join(
 function flip(b){if(over||paused||lock||b.classList.contains('matched')||open.includes(b))return;beep();const i=+b.dataset.m;b.innerHTML=`<img src="assets/mandalas/${mandalas[i]}"><img class="token" src="assets/dmtv.svg"><span class="label">${i+1}</span><span class="wm">DruiD MagicaL TribE</span>`;open.push(b);if(open.length<2)return;lock=true;
 if(open[0].dataset.m===open[1].dataset.m){open.forEach(x=>x.classList.add('matched'));combo++;scores[turn]+=10+combo*2;matched+=2;open=[];lock=false;beep(880);mathBonus();if(matched>=board.children.length){clearInterval(timer);save();statusEl.textContent='Stage complete! '+scores.join('/')}else update()}
 else setTimeout(()=>{open.forEach(x=>x.innerHTML='<img src="assets/logo.png">');open=[];combo=0;lives[turn]=Math.max(0,lives[turn]-1);turn=(turn+1)%scores.length;while(lives[turn]<=0&&lives.some(x=>x>0))turn=(turn+1)%scores.length;if(lives.every(x=>x<=0)){over=true;clearInterval(timer);save();statusEl.textContent='Game over'}else update();lock=false},800)}
-function mathBonus(){lock=true;const who=turn;const hard=document.getElementById('diff').value==='Hard',a=2+Math.floor(Math.random()*(hard?20:8)),b=2+Math.floor(Math.random()*8),ans=a+b,box=document.getElementById('math');let opts=[ans,ans+1,ans-2].sort(()=>Math.random()-.5);box.hidden=false;box.innerHTML=`Bonus ${a}+${b}=? `+opts.map(o=>`<button data-o="${o}">${o}</button>`).join(' ')+' <span id="t">5</span>';let t=5;const iv=setInterval(()=>{t--;const e=document.getElementById('t');if(e)e.textContent=t;if(t<=0){clearInterval(iv);box.hidden=true;lock=false}},1000);box.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{clearInterval(iv);if(+btn.dataset.o===ans)scores[who]+=5;box.hidden=true;lock=false;update()})}
+function makeMath(stage,diff){
+ const level=(stage===36?3:stage===24?2:1)+(diff==='Hard'?1:diff==='Easy'?-1:0);
+ const ops=level<=1?['+','-']:level===2?['+','-','x']:['+','-','x','/'];
+ const op=ops[Math.floor(Math.random()*ops.length)];let a,b,ans;
+ const r=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+ if(op==='+'){a=r(12,level>=3?180:90);b=r(9,level>=3?140:70);ans=a+b}
+ else if(op==='-'){a=r(25,level>=3?220:120);b=r(9,a-5);ans=a-b}
+ else if(op==='x'){a=r(3,level>=3?19:12);b=r(3,level>=3?15:9);ans=a*b}
+ else{b=r(3,level>=3?16:12);ans=r(3,level>=3?18:12);a=b*ans}
+ const opts=new Set([ans]);
+ while(opts.size<3){const d=[1,-1,2,-2,10,-10,r(3,15),-r(3,15)][Math.floor(Math.random()*8)];if(ans+d>=0)opts.add(ans+d)}
+ return{q:`${a} ${op==='x'?'×':op==='/'?'÷':op} ${b} = ?`,ans,opts:[...opts].sort(()=>Math.random()-.5)};
+}
+function mathBonus(){lock=true;const who=turn;const m=makeMath(+document.getElementById('stage').value,document.getElementById('diff').value),box=document.getElementById('math');
+box.hidden=false;box.innerHTML=`Bonus: ${m.q} `+m.opts.map(o=>`<button data-o="${o}">${o}</button>`).join(' ')+' <span id="t">8</span>';let t=8;
+const iv=setInterval(()=>{t--;const e=document.getElementById('t');if(e)e.textContent=t;if(t<=0){clearInterval(iv);box.hidden=true;lock=false;update()}},1000);
+box.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{clearInterval(iv);if(+btn.dataset.o===m.ans)scores[who]+=5;box.hidden=true;lock=false;update()})}
 document.getElementById('start').onclick=start;
 document.getElementById('pause').onclick=()=>{paused=!paused;statusEl.textContent=paused?'Paused':'';if(!paused)update()};
-const music=document.getElementById('music');document.getElementById('sound').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 Sound ON':'🔇 Sound OFF';sound?music.play():music.pause()};
+const music=document.getElementById('music'),soundBtn=document.getElementById('sound');soundBtn.onclick=()=>{sound=!sound;soundBtn.textContent=sound?'🔊 Sound ON':'🔇 Sound OFF';soundBtn.setAttribute('aria-pressed',sound);if(sound){music.play().catch(()=>{sound=false;soundBtn.textContent='🔇 Sound OFF'})}else music.pause()};
 document.getElementById('share').onclick=()=>navigator.share?navigator.share({title:'Mandala Memory',text:'My score '+Math.max(...scores,0),url:location.href}):alert('Score '+Math.max(...scores,0));
