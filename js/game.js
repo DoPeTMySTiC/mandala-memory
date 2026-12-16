@@ -1,10 +1,8 @@
-// Mandala Memory — DruiD MagicaL TribE
-// Στάδια (stages): 16 / 24 / 36 κάρτες.
-// Παίκτες: 1-4 players.
-// Solo λειτουργία: 3 lives (3 ζωές).
-// timed math: χρονομετρημένες μαθηματικές προκλήσεις.
-
-const STAGES = [16, 24, 36];
-const MIN_PLAYERS = 1;
-const MAX_PLAYERS = 4;
-const SOLO_LIVES = 3;
+const mandalas=['Mandala_of_Energy.png','Mandala_of_Love_1.png','Mandala_of_Wealth_1.png','Mandala_of_Wisdom.png'];
+let open=[],matched=0,turn=0,scores=[],lives=[],lock=false;
+const board=document.getElementById('board'),statusEl=document.getElementById('status');
+function start(){const p=+document.getElementById('players').value,n=+document.getElementById('stage').value;scores=Array(p).fill(0);lives=Array(p).fill(3);turn=0;matched=0;open=[];let deck=[];for(let i=0;i<n/2;i++){const m=mandalas[i%mandalas.length]+'#'+i;deck.push(m,m)}deck.sort(()=>Math.random()-.5);board.innerHTML='';deck.forEach(m=>{const b=document.createElement('button');b.className='card';b.dataset.m=m;b.innerHTML='<img src="assets/logo.png">';b.onclick=()=>flip(b);board.appendChild(b)});update()}
+function update(){statusEl.textContent='Player '+(turn+1)+' Scores '+scores.join('/')+' Lives '+lives.join('/')}
+function flip(b){if(lock||b.classList.contains('matched')||open.includes(b))return;b.innerHTML='<img src="assets/mandalas/'+b.dataset.m.split('#')[0]+'">';open.push(b);if(open.length<2)return;lock=true;if(open[0].dataset.m===open[1].dataset.m){open.forEach(x=>x.classList.add('matched'));scores[turn]+=10;matched+=2;open=[];lock=false;mathBonus();update()}else setTimeout(()=>{open.forEach(x=>x.innerHTML='<img src="assets/logo.png">');open=[];lives[turn]--;turn=(turn+1)%scores.length;while(lives[turn]<=0&&lives.some(x=>x>0))turn=(turn+1)%scores.length;if(lives.every(x=>x<=0))statusEl.textContent='Game over';else update();lock=false},800)}
+function mathBonus(){const a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8),box=document.getElementById('math');box.hidden=false;box.innerHTML='Bonus '+a+'+'+b+'=? <input id="ans" type="number" style="width:70px"> <button id="ok">OK</button> <span id="t">5</span>';let t=5;const iv=setInterval(()=>{t--;const e=document.getElementById('t');if(e)e.textContent=t;if(t<=0){clearInterval(iv);box.hidden=true}},1000);document.getElementById('ok').onclick=()=>{clearInterval(iv);if(+document.getElementById('ans').value===a+b)scores[turn]+=5;box.hidden=true;update()}}
+document.getElementById('start').onclick=start;start();
