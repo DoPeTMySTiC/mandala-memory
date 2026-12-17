@@ -35,7 +35,8 @@ button, select, input {
 a { color: #b9f6ca; }
 #board {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
   gap: 10px;
   max-width: 900px;
   margin: 20px auto;
@@ -159,7 +160,7 @@ a { color: #b9f6ca; }
     max-height: 140px;
   }
   #status .hud-chip { flex-basis: 29%; }
-  #board { grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); gap: 8px; }
+  #board { gap: 8px; }
 }
 
 /* Graphic player-turn announcement (3s, on every cyclic turn change, 2+ players) */
@@ -278,9 +279,10 @@ a { color: #b9f6ca; }
 #modalSettings { color:#b9f6ca; margin: 4px 0; }
 
 
-/* Square board: equal width and height at every stage.
-   16 = 4x4, 24 = 5x5 with logo centre cell, 36 = 6x6.
-   Cards stay square too. */
+/* Square board: equal number of cells in height and length at every stage.
+   16 cards = 4x4, 24 cards = 5x5 (12 pairs + logo centre cell, so pairs stay
+   even and playable), 36 cards = 6x6. No auto-fit anywhere: the column/row
+   count is fixed per stage, so the board can never wrap to e.g. 7 columns. */
 #board {
   width: min(900px, calc(100vw - 32px));
   max-width: 900px;
@@ -317,3 +319,9 @@ a { color: #b9f6ca; }
 @media (max-width: 520px) {
   #board { width: calc(100vw - 32px); gap: 8px; }
 }
+
+/* Fixed square grids per stage (data-cols set by JS; !important beats any
+   earlier board rule and any stale cached stylesheet rule order). */
+#board[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-template-rows: repeat(4, minmax(0, 1fr)) !important; }
+#board[data-cols="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; grid-template-rows: repeat(5, minmax(0, 1fr)) !important; }
+#board[data-cols="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; grid-template-rows: repeat(6, minmax(0, 1fr)) !important; }
