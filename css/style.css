@@ -276,3 +276,44 @@ a { color: #b9f6ca; }
 #mathGraph h3, #modalGraph h3 { margin: 2px 0 6px; font-size: 15px; letter-spacing:.04em; }
 #mathGraph svg, #modalGraph svg { width: 100%; max-width: 520px; height: auto; display:block; margin:0 auto; }
 #modalSettings { color:#b9f6ca; margin: 4px 0; }
+
+
+/* Square board: equal width and height at every stage.
+   16 = 4x4, 24 = 5x5 with logo centre cell, 36 = 6x6.
+   Cards stay square too. */
+#board {
+  width: min(900px, calc(100vw - 32px));
+  max-width: 900px;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+#board .card {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+}
+#board .board-center {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 16px;
+  border: 2px solid gold;
+  background: rgba(0,0,0,.55);
+  overflow: hidden;
+}
+#board .board-center img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  display: block;
+  opacity: .92;
+}
+@media (max-width: 520px) {
+  #board { width: calc(100vw - 32px); gap: 8px; }
+}
