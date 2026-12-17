@@ -253,3 +253,26 @@ a { color: #b9f6ca; }
   .turn-medallion svg, #turnNumber { animation: none; }
   #turnOverlay.show, #turnOverlay.show .turn-medallion { animation-duration: 3s; }
 }
+
+/* Discount below board (always visible) + math bonus graph */
+#board { margin-top: 20px; }
+#discountBar {
+  max-width: 900px; margin: 16px auto 0; box-sizing: border-box;
+  border: 1px solid gold; border-radius: 14px; padding: 10px 14px;
+  background: rgba(0,0,0,.55); color: #ffe082; font-weight: 700; line-height: 1.35;
+}
+#discountBar .disc-progress {
+  height: 10px; border: 1px solid gold; border-radius: 999px;
+  background: rgba(255,255,255,.12); overflow: hidden; margin: 6px auto 2px; max-width: 520px;
+}
+#discountBar .disc-progress i { display: block; height: 100%; background: linear-gradient(90deg,#7bc47f,gold); }
+#discountBar small { display:block; color:#b9f6ca; font-weight:400; }
+#mathGraph, #modalGraph {
+  max-width: 900px; margin: 12px auto 0; box-sizing: border-box;
+  border: 1px solid #7bc47f; border-radius: 14px; padding: 10px 14px;
+  background: rgba(0,0,0,.45); color: #fff;
+}
+#modalGraph { margin-bottom: 10px; }
+#mathGraph h3, #modalGraph h3 { margin: 2px 0 6px; font-size: 15px; letter-spacing:.04em; }
+#mathGraph svg, #modalGraph svg { width: 100%; max-width: 520px; height: auto; display:block; margin:0 auto; }
+#modalSettings { color:#b9f6ca; margin: 4px 0; }
