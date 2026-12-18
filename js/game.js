@@ -15,8 +15,7 @@ function cancelPreview(){clearPreviewTimer();previewActive=false;previewRemainin
 let mathTimer=null,mathEndsAt=0,mathRemaining=0,mathActive=false,mathGeneration=0,mathFinish=null;
 function clearMathTimer(){clearInterval(mathTimer);mathTimer=null}
 function syncMathButtons(){document.querySelectorAll('#math button').forEach(b=>{b.disabled=paused||exitConfirmOpen||!mathActive})}
-function scheduleMath(){clearMathTimer();syncMathButtons();if(!mathActive||paused||exitConfirmOpen)return;mathEndsAt=Date.now()+mathRemaining;mathTimer=setInterval(()=>{if(!mathActive||paused||exitConfirmOpen)return;mathRemaining=Math.max(0,mathEndsAt-Date.now());const e=document.getElementById('t');if(e)e.textContent=Math.ceil(mathRemaining/1000);if(mathRemaining<=0&&mathFinish)mathFinish(false)},100)}
-function freezeMath(){if(mathActive&&mathTimer){mathRemaining=Math.max(0,mathEndsAt-Date.now());clearMathTimer()}syncMathButtons()}
+function scheduleMath(){clearMathTimer();syncMathButtons();if(!mathActive)return;mathEndsAt=Date.now()+mathRemaining;mathTimer=setInterval(()=>{if(!mathActive)return;mathRemaining=Math.max(0,mathEndsAt-Date.now());const e=document.getElementById('t');if(e)e.textContent=Math.ceil(mathRemaining/1000);if(mathRemaining<=0&&mathFinish)mathFinish(false)},100)}
 function cancelMath(){mathGeneration++;clearMathTimer();mathActive=false;mathFinish=null;mathRemaining=0;const box=document.getElementById('math');if(box)box.hidden=true;syncMathButtons()}
 function hideTurnOverlay(){clearTimeout(turnOverlayTimer);turnOverlayTimer=null;turnOverlayActive=false;if(turnOverlay){turnOverlay.hidden=true;turnOverlay.classList.remove('show');turnOverlay.classList.remove('winner')}}
 function showOverlayGraphic(opts){if(!turnOverlay){if(opts.done)opts.done();return}turnKicker.innerHTML=opts.kicker;turnWord.textContent=opts.word;turnNumber.textContent=opts.number;turnSuffix.textContent=opts.suffix||'';turnOverlay.style.setProperty('--turn-color',opts.color);turnOverlay.setAttribute('aria-label',opts.label);turnOverlay.classList.toggle('winner',!!opts.winner);turnOverlay.hidden=false;turnOverlay.classList.remove('show');void turnOverlay.offsetWidth;turnOverlay.classList.add('show');turnOverlayActive=true;lock=true;beep(opts.beep||660);clearTimeout(turnOverlayTimer);turnOverlayTimer=setTimeout(()=>{hideTurnOverlay();if(opts.done)opts.done();else if(!over&&document.getElementById('modal').hidden){lock=false;update()}},3000)}
@@ -87,7 +86,7 @@ function makeMath(stage,diff){
 function mathBonus(done){cancelMath();lock=true;const who=turn;const m=makeMath(+document.getElementById('stage').value,document.getElementById('diff').value),box=document.getElementById('math');
 box.hidden=false;box.innerHTML=`Bonus: ${m.q} `+m.opts.map(o=>`<button data-o="${o}">${o}</button>`).join(' ')+' <span id="t">'+mode.math+'</span>';
 const gen=++mathGeneration;mathActive=true;mathRemaining=mode.math*1000;let answered=false;
-const finish=(ok)=>{if(answered||gen!==mathGeneration||!mathActive||paused||exitConfirmOpen)return;answered=true;clearMathTimer();mathActive=false;mathFinish=null;mathRemaining=0;mathGeneration++;if(mathStats[who])mathStats[who][ok?'correct':'wrong']++;renderMathGraph();box.hidden=true;lock=false;done?done():update()};
+const finish=(ok)=>{if(answered||gen!==mathGeneration||!mathActive)return;answered=true;clearMathTimer();mathActive=false;mathFinish=null;mathRemaining=0;mathGeneration++;if(mathStats[who])mathStats[who][ok?'correct':'wrong']++;renderMathGraph();box.hidden=true;lock=false;done?done():update()};
 mathFinish=finish;
 box.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{if(gen!==mathGeneration||!mathActive||paused||exitConfirmOpen)return;const ok=+btn.dataset.o===m.ans;if(ok){scores[who]+=5;if(mode.discount){discount[who]+=25;notice=' · +25 discount points Player '+(who+1)}}finish(ok)});
 scheduleMath()}
@@ -96,9 +95,9 @@ const pauseBtn=document.getElementById('pause');
 function syncPauseBtn(){if(pauseBtn)pauseBtn.textContent=paused?'Resume':'Pause';const b=document.getElementById('pausedBadge');if(b)b.hidden=!paused}
 function hideExitConfirm(){exitConfirmOpen=false;const c=document.getElementById('exitConfirm');if(c)c.hidden=true}
 function goToLounge(){hideTurnOverlay();hideHeartFloat();hideExitConfirm();cancelPreview();cancelMath();clearInterval(timer);over=true;paused=false;syncPauseBtn();lock=false;open=[];document.getElementById('math').hidden=true;document.getElementById('modal').hidden=true;document.getElementById('game').hidden=true;document.getElementById('launch').hidden=false;leader();try{window.scrollTo({top:0,behavior:'auto'})}catch(e){}}
-function openExitConfirm(){if(document.getElementById('game').hidden||exitConfirmOpen)return;pausedBeforeExit=paused;paused=true;exitConfirmOpen=true;freezePreview();freezeMath();document.getElementById('exitConfirm').hidden=false;const keep=document.getElementById('cancelExit');if(keep&&keep.focus)keep.focus()}
-function cancelExitConfirm(){if(!exitConfirmOpen)return;hideExitConfirm();paused=pausedBeforeExit;syncPauseBtn();syncMathButtons();update();if(!paused){schedulePreview();scheduleMath()}}
-pauseBtn.onclick=()=>{if(exitConfirmOpen)return;paused=!paused;syncPauseBtn();if(paused){freezePreview();freezeMath();update()}else{schedulePreview();scheduleMath();update()}};
+function openExitConfirm(){if(document.getElementById('game').hidden||exitConfirmOpen)return;pausedBeforeExit=paused;paused=true;exitConfirmOpen=true;freezePreview();syncMathButtons();document.getElementById('exitConfirm').hidden=false;const keep=document.getElementById('cancelExit');if(keep&&keep.focus)keep.focus()}
+function cancelExitConfirm(){if(!exitConfirmOpen)return;hideExitConfirm();paused=pausedBeforeExit;syncPauseBtn();syncMathButtons();update();if(!paused){schedulePreview()}}
+pauseBtn.onclick=()=>{if(exitConfirmOpen)return;paused=!paused;syncPauseBtn();if(paused){freezePreview();syncMathButtons();update()}else{schedulePreview();syncMathButtons();update()}};
 document.getElementById('exitGame').onclick=openExitConfirm;
 document.getElementById('cancelExit').onclick=cancelExitConfirm;
 document.getElementById('confirmExit').onclick=goToLounge;
