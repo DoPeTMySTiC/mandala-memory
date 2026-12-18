@@ -344,3 +344,66 @@ a { color: #b9f6ca; }
 .turn-suffix:empty { display:none; }
 #turnOverlay.winner .turn-medallion { width: min(86vw, 430px); }
 #turnOverlay.winner { background: radial-gradient(circle at center, rgba(255,215,0,.20) 0%, rgba(0,20,10,.68) 74%); }
+
+/* Floating heart over the board when an extra life is earned (in-a-row rule).
+   Positioned by JS exactly over the board rect; pointer-events none so the
+   math bonus stays tappable while it floats. */
+#heartFloat {
+  position: fixed;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: visible;
+}
+#heartFloat[hidden] { display: none; }
+.heart-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  text-align: center;
+}
+#heartFloat.show .heart-wrap { animation: heart-float 2.4s ease-out both; }
+.heart-main {
+  width: min(38vw, 210px);
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(230,57,70,.85)) drop-shadow(0 6px 10px rgba(0,0,0,.55));
+  animation: heart-beat .55s ease-in-out infinite alternate;
+}
+#heartLabel {
+  font-family: 'Pirata One', Georgia, serif;
+  font-size: clamp(26px, 7vw, 42px);
+  letter-spacing: .1em; text-indent: .1em;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0,0,0,.55), 0 0 20px rgba(230,57,70,.95), 0 0 34px rgba(255,215,0,.7);
+}
+.mini-heart {
+  position: absolute;
+  bottom: 16%;
+  width: 34px;
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px rgba(230,57,70,.8));
+  animation: mini-heart-float 2.1s ease-out both;
+  pointer-events: none;
+}
+@keyframes heart-float {
+  0% { transform: translateY(42%) scale(.55); opacity: 0; }
+  18% { transform: translateY(18%) scale(1.08); opacity: 1; }
+  32% { transform: translateY(6%) scale(1); opacity: 1; }
+  78% { transform: translateY(-24%) scale(1.02); opacity: 1; }
+  100% { transform: translateY(-52%) scale(1.05); opacity: 0; }
+}
+@keyframes heart-beat { from { transform: scale(1); } to { transform: scale(1.09); } }
+@keyframes mini-heart-float {
+  0% { transform: translateY(0) scale(.6) rotate(-8deg); opacity: 0; }
+  22% { opacity: .95; }
+  100% { transform: translateY(-32vh) scale(1) rotate(10deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart-main, .mini-heart { animation: none; }
+  .mini-heart { display: none; }
+  #heartFloat.show .heart-wrap { animation: heart-fade 2.4s ease both; }
+  @keyframes heart-fade { 0% { opacity: 0; } 15% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+}
