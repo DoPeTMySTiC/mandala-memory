@@ -8,7 +8,7 @@ A meditative memory-matching game featuring authentic NFT mandalas from the Drui
 
 - **Sacred Mandalas**: Real artworks from the DruiD MagicaL TribE collection (Energy, Love, Wealth, Wisdom, and more).
 - **Math Bonus**: After every match, solve a timed arithmetic challenge (+ − × ÷). Difficulty scales with stage and selected level.
-- **NFT Discount Points**: On Hard mode, each correct math bonus awards 100 points. 10,000 points = 10% discount, 25,000 points = 20% (stored locally until login arrives).
+- **NFT Discount Points**: On Hard mode, each correct math bonus awards 25 points. 10,000 points = 10% discount, 25,000 points = 20% (stored locally until login arrives).
 - **Multiplayer**: 1–4 players with shared lives and turn-based play. In multiplayer, each turn has a 30-second limit.
 - **Daily Mandala**: A featured mandala rotates every day.
 - **Local Leaderboard & Discount Bank**: Scores and discount points saved in your browser.
