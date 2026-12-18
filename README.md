@@ -31,6 +31,7 @@ A meditative memory-matching game featuring authentic NFT mandalas from the Drui
 - Non-final match = points + math bonus; final pair ends the stage immediately, with no final math bonus.
 - Miss = lose 1 life and pass turn (in multiplayer).
 - Hard mode math bonuses award NFT discount points.
+- The math bonus timer never pauses — Pause/Exit do not stop it, so there is no extra time to calculate; if it expires while paused or while the Exit prompt is open, that bonus counts as wrong.
 - 2+ players: 30-second turn timer; time-up closes open cards and passes turn (no life lost).
 
 ## Run Locally or on GitHub Pages

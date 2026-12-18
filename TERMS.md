@@ -60,6 +60,8 @@ We may update, fix or change game features (boards, timing, lives, maths difficu
 
 You must play honestly. Prohibited: modifying/hacking the game or server data, bots or automation to farm points, exploiting bugs to gain points/lives, creating multiple accounts to evade limits, impersonating another player, or attempting to unlock paid Hard mode without paying.
 
+The math bonus timer never pauses: pressing Pause or opening the Exit prompt does not stop or extend the math bonus countdown, and if it expires while the game is paused or the Exit prompt is open, that bonus counts as wrong and earns no points. Using a calculator, AI assistant or any other external help to answer math bonuses in order to earn discount points is prohibited and may void the points and any related discount claim.
+
 If we reasonably detect cheating or fraud, we may remove fraudulently obtained points, refuse discount claims, suspend/ban the player account, and report abuse to Google Play where appropriate. Honest mistakes will be treated fairly; contact us if you believe your points were removed in error.
 
 ## 8. Payments, refunds and consumer rights
