@@ -46,7 +46,7 @@ function renderDiscount(){
   const pct=Math.min(100,Math.round(best/10000*100));
   el.innerHTML='🏆 NFT discount points: '+discount.map((d,i)=>'Player '+(i+1)+' '+d).join(' · ')
     +`<div class="disc-progress" role="progressbar" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="${Math.min(best,10000)}"><i style="width:${pct}%"></i></div>`
-    +'<small>Progress to 10,000 = 10% discount · 25,000 = 20% · Hard math bonus only (+100)</small>'
+    +'<small>Progress to 10,000 = 10% discount · 25,000 = 20% · Hard math bonus only (+25)</small>'
     +(notice?'<small>'+notice.replace(/^ ·/,'')+'</small>':'');
 }
 
@@ -81,7 +81,7 @@ function makeMath(stage,diff){
 function mathBonus(done){lock=true;const who=turn;const m=makeMath(+document.getElementById('stage').value,document.getElementById('diff').value),box=document.getElementById('math');
 box.hidden=false;box.innerHTML=`Bonus: ${m.q} `+m.opts.map(o=>`<button data-o="${o}">${o}</button>`).join(' ')+' <span id="t">'+mode.math+'</span>';let t=mode.math;
 let answered=false;const finish=(ok)=>{if(answered)return;answered=true;clearInterval(iv);if(mathStats[who])mathStats[who][ok?'correct':'wrong']++;renderMathGraph();box.hidden=true;lock=false;done?done():update()};const iv=setInterval(()=>{if(exitConfirmOpen)return;t--;const e=document.getElementById('t');if(e)e.textContent=t;if(t<=0)finish(false)},1000);
-box.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{const ok=+btn.dataset.o===m.ans;if(ok){scores[who]+=5;if(mode.discount){discount[who]+=100;notice=' · +100 discount points Player '+(who+1)}}finish(ok)})}
+box.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{const ok=+btn.dataset.o===m.ans;if(ok){scores[who]+=5;if(mode.discount){discount[who]+=25;notice=' · +25 discount points Player '+(who+1)}}finish(ok)})}
 document.getElementById('start').onclick=start;
 const pauseBtn=document.getElementById('pause');
 function syncPauseBtn(){if(pauseBtn)pauseBtn.textContent=paused?'Resume':'Pause'}
