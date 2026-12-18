@@ -471,3 +471,72 @@ a { color: #b9f6ca; }
   outline: 3px solid gold;
   outline-offset: 2px;
 }
+
+/* 2026-12-18 video polish: HUD stays while paused, chips never clipped,
+   board cannot stretch on pause/resume, music controls in a reserved
+   bottom bar instead of floating over board/lounge text. */
+html, body, #game, #board { overflow-anchor: none; }
+body { padding-bottom: 92px; box-sizing: border-box; }
+#status {
+  height: auto;
+  min-height: 118px;
+  max-height: none;
+  overflow: visible;
+  align-content: flex-start;
+}
+#status .hud-chip { padding: 8px; line-height: 1.3; }
+#status .hud-chip small { line-height: 1.3; }
+#status .hud-chip strong { line-height: 1.25; padding-bottom: 2px; }
+#pausedBadge {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  pointer-events: none;
+  background: rgba(16, 42, 24, .95);
+  border: 1px solid gold;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 800;
+  color: #ffe082;
+  box-shadow: 0 8px 24px rgba(0,0,0,.55);
+}
+#pausedBadge[hidden] { display: none; }
+#board { height: auto; flex: none; }
+#board .card { min-height: 0; }
+#musicBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: rgba(6, 24, 14, .94);
+  border-top: 1px solid #7bc47f;
+}
+#musicBar button { margin: 0; }
+#sound { position: static; font-weight: 700; }
+#trackName {
+  font-weight: 800;
+  color: #ffe082;
+  border: 1px solid gold;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgba(0,0,0,.45);
+  min-width: 72px;
+  box-sizing: border-box;
+}
+#math { bottom: 96px; z-index: 25; }
+#game { padding-bottom: 24px; }
+@media (max-width: 520px) {
+  #status { height: auto; min-height: 118px; max-height: none; }
+  body { padding-bottom: 104px; }
+  #math { bottom: 108px; }
+}
