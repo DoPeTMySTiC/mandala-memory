@@ -1,0 +1,73 @@
+- Math bonus multiple choice 3, 5 sec auto close
+- Each pair once per board, unique mandala images
+- NFT images: DMTV token center + DruiD MagicaL TribE watermark anti-copy
+- NFT buyers may get clean version without watermark/token
+- Launch screen separate page: options, rules, marketing
+- No duplicate pairs any version; pair found triggers math immediately
+- DMTV token vector, transparent no black box background
+- Bonus points reward: NFT discount unlock, link Rarible DruiD MagicaL TribE VisioN (no per-NFT link before mint)
+- Launch screen complete info from GitHub/Drive material, nice background
+- Discount thresholds harder: 10,000 points=10%, accordingly higher for 20% (e.g. 25,000). NFT 0.05 ETH, if below 70 EUR merch/T-shirt cancelled, digital only per site terms.
+- Login option, keep high scores and points per player
+- Sound button pressable, real CyBeRpRiEsT music from GitHub if available
+- Sound button visible working on/off with music
+- Launch background from DMTV resources
+- Math harder: + - x /, difficulty increases by stage
+- Background dark mandala, letters visible, all pages
+- Vector logo Mandala Memory game + tile icon everywhere
+- Online multiplayer connectivity for 2-4 players, or clarify local pass-and-play
+- Android via Play Games Services, optimal environment, no conflicts
+- Player out: mention it, exit/continue watching option, exit button
+- Remove written Mandala Memory title front screen, keep only logo
+- Logo Mandala Memory special beautiful font
+- Logo font C Pirata One
+- Card flip sound much more discreet, not over music
+- Player out in-game modal not browser alert, solo game over proper
+- Sound button not overlapping status
+- Music by DruiD MagicaL TribE instead of CyBeRpRiEsT
+- Username autofill autocomplete marked selection
+- Mandala names from Rarible DruiD MagicaL TribE VisioN
+- Share score complete compact marketing image DruiD MagicaL TribE
+- Share: general tribe info, game info, credits Developed by John and Ren
+- Android up to 8 players
+- Preview all cards face up 2 seconds start all stages
+- 5 lives everybody
+- Keep gathering all names from Rarible
+- Extra life: 3 correct small, 4 medium, 5 large
+- Remove DruiD MagicaL TribE text from revealed cards, keep NFT name
+- Mandala names as watermark
+- Watermark B diagonal
+- Links separate lines druidmagicaltribe.com then Rarible
+- 2+ players 30 seconds per turn then next player
+- NFT discount points only math bonus Hard level
+- Sound bottom, HUD separate sections barriers
+- Lock board no move by timer
+- 2026-12-17 gather: music starts main screen, Next button main screen, music continuous unified whole game, not stop game over.
+- music default ON, off button.
+- Easy mode: preview 8s, turn 60s, lives 10, math 20s, no discount. Bonus/Hard stays.
+- 2026-12-17 apply: graphic on-screen Player 1/2/3/4 announcement (SVG mandala medallion, per-player colour) for 3 seconds on every cyclic turn change (mismatch + turn timeout, 2+ players); board + turn clock frozen during it.
+- discount not visible, put below or move board down.
+- Play again same settings or ask settings.
+- 2026-12-17 apply: NFT discount moved below board (always visible, progress bar to 10,000) + board pushed down; Play again = same settings explicitly, plus Change settings button and settings summary in modal; math bonus graph (correct vs wrong per player, SVG bars below board and in end modal).
+- 2026-12-17 apply: board square equal width/height all stages (16=4x4, 24=5x5 with logo centre cell, 36=6x6); cards remain square.
+- 2026-12-17 fix: square grid enforced — removed auto-fit board rules (screenshot showed 24 cards wrapping to 7 columns from stale/cached CSS), fixed data-cols 4/5/6 grids with !important, cache-busted css/js, stage labels 16·4×4 / 24·5×5 (12 pairs + centre logo) / 36·6×6. Equal cells height and length, pairs playable.
+- board center screen center every mode/difficulty.
+- extra life Easy 3, Medium 5, Hard 10 right, displayed.
+- winner graphic Player X wins like turn overlay.
+- 2026-12-18 apply: board centre scrolled to screen centre on Play (every mode/difficulty, so preview mandalas are in front of the player, no scrolling up/down); extra life by difficulty — Easy every 3 correct pairs, Medium (renamed from Normal) every 5, Hard every 10, cumulative per player, progress bar below board + launch/rules copy; winner graphic (same medallion as turn announcement, PLAYER X WINS!, 3s, tie = DRAW) shown at game end before the stats modal (stage complete + multiplayer game over; solo no-lives loss goes straight to stats). Cache-bust v=20261218-center-life-winner.
+
+- 2026-12-18 change: extra life is in-a-row per player (Easy 3, Medium 5, Hard 10); a miss (and turn timeout) resets that player’s streak to 0; reaching threshold grants +1 life and resets streak for next cycle. Display updated below board + rules. Cache-bust v=20261218-extra-life-in-a-row.
+- heart floats over board extra life acquired.
+- 2026-12-18 apply: graphic heart floats over the board each time an extra life is earned (SVG heart + mini hearts + "+1 LIFE · PLAYER X", 2.4s, pointer-events none so math bonus stays tappable, reduced-motion fade). Combined with in-a-row extra life (Easy 3 / Medium 5 / Hard 10, miss/timeout resets streak). Cache-bust v=20261218-heart-float.
+- exit button next pause game to lounge, gather apply after debug.
+- exit prompt confirm quit.
+- 2026-12-18 apply: in-game Exit button next to Pause; tapping it opens an in-game confirmation prompt ("Quit current game?" / Keep playing / Yes, quit) — game clocks, math countdown, preview end and mismatch resolution freeze while the prompt is open, Keep playing (or Escape) resumes exactly as before (including a pre-existing Pause), Yes quit ends the game and returns to the entering lounge. Modal Exit / Change settings reuse the same lounge return. Cache-bust v=20261218-exit-confirm.
+- 2026-12-18 fix: Exit confirmation during the face-up preview now freezes the remaining preview time (tracked previewEndsAt/previewRemaining, timer cleared on open, rescheduled on Keep playing) instead of the deadline running behind the prompt and cards closing immediately on resume; Pause during preview freezes/resumes the same way, returning to a pre-existing Pause keeps it frozen, and quitting/starting cancels any stale preview timer. Cache-bust v=20261218-exit-preview-freeze.
+- gather math timer exit, winner final math.
+- collect points server anti-cheat paid.
+- Option A one claim unlock, gather privacy terms separately.
+- contact druidmagicaltribe.in@gmail.com, Play Games, discount email verify, ETH address.
+- redeemed NFT replaced another collection.
+- 2026-12-18 apply: NFT discount points +25 per correct Hard math bonus (was +100 trial); thresholds unchanged 10,000=10% (400 bonuses), 25,000=20% (1,000 bonuses). Drafts EN/EL updated, approval before publishing.
+- 2026-12-18 apply: math-bonus timer tracked/frozen with remaining time on Pause and Exit prompt (resumes exactly, respecting a pre-existing Pause; answer buttons inert while paused/exit prompt open) and cancelled cleanly on quit-to-lounge/start so no stale finish can fire; final pair now ends the stage immediately with PLAYER X WINS before stats and no final math bonus (non-final pairs unchanged, Hard +25). Rules copy + README updated. Cache-bust v=20261218-math-freeze-winner.
+- 2026-12-18 video polish: Pause no longer replaces the HUD — Player/Score/Lives/Combo/Time/Turn chips stay visible with a separate fixed Paused badge, Resume restores with no layout jump (also Exit-cancel returning to a pre-existing Pause, and game-over keeps chips). HUD reserved height raised and clipping removed so TIME/TURN chips are fully visible with 4 players; board locked square with overflow-anchor off so it cannot stretch on Resume. Sound ON/OFF + Next track + track name moved into a reserved bottom music bar (body padding-bottom) instead of floating over the board/lounge; math bonus sits above the bar. Cache-bust v=20261218-video-polish.
