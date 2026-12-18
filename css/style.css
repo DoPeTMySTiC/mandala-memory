@@ -407,3 +407,67 @@ a { color: #b9f6ca; }
   #heartFloat.show .heart-wrap { animation: heart-fade 2.4s ease both; }
   @keyframes heart-fade { 0% { opacity: 0; } 15% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
 }
+
+/* In-game Exit button next to Pause + quit confirmation prompt.
+   Prompt is in-game (not a browser alert); JS freezes the game clocks,
+   math countdown, preview end and mismatch resolution while it is open. */
+.game-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.game-controls button { min-width: 104px; font-weight: 700; }
+#exitGame {
+  border-color: #e57373;
+  background: rgba(90, 12, 18, .82);
+  color: #ffcdd2;
+}
+#exitConfirm {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background: rgba(0, 10, 5, .72);
+}
+#exitConfirm[hidden] { display: none; }
+.exit-confirm-card {
+  width: min(92vw, 430px);
+  box-sizing: border-box;
+  background: #102a18;
+  border: 1px solid gold;
+  border-radius: 20px;
+  padding: 24px 20px 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.65);
+  text-align: center;
+}
+#exitConfirmTitle {
+  margin: 0 0 8px;
+  font-family: 'Pirata One', Georgia, serif;
+  font-size: clamp(30px, 8vw, 42px);
+  letter-spacing: .05em;
+  color: #ffd700;
+  text-shadow: 0 3px 0 rgba(0,0,0,.55);
+}
+#exitConfirmText { margin: 0 0 18px; line-height: 1.45; color: #fff; }
+.exit-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.exit-confirm-actions button { min-width: 138px; font-weight: 800; }
+#cancelExit { border-color: #7bc47f; background: #14532d; color: #e8f5e9; }
+#confirmExit {
+  border-color: #ff8a80;
+  background: linear-gradient(180deg, #b71c1c, #7f0000);
+  color: #fff;
+}
+.exit-confirm-actions button:focus-visible, .game-controls button:focus-visible {
+  outline: 3px solid gold;
+  outline-offset: 2px;
+}
