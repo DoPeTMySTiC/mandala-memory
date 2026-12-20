@@ -619,3 +619,20 @@ body { padding-bottom: calc(var(--music-bar-height) + 16px); }
   #musicBar button, #trackName { font-size: 14px; padding: 0 9px; }
   #math { bottom: calc(var(--music-bar-height) + 10px); left: 10px; right: 10px; }
 }
+
+/* 2026-12-20 tablet fixes (Ioannis tablet video): portrait tablets only,
+   phone layout untouched. Lock scroll during play, fit board between HUD
+   and music bar, keep discount bar visible, hide math graph until game over. */
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  body { overflow-y: hidden; }
+  #game { max-width: min(92vw, calc(100dvh - 300px)); }
+  #board { width: 100%; max-width: min(92vw, calc(100dvh - 300px)); margin-top: 8px; }
+  #status { flex-wrap: nowrap; gap: 6px; }
+  #status .hud-chip { flex: 1 1 0; min-width: 0; padding: 6px 4px; }
+  #status .hud-chip small { font-size: 11px; }
+  #status .hud-chip strong { font-size: 16px; }
+  #discountBar { margin-bottom: calc(var(--music-bar-height) + 8px); }
+  #extraLifeBar { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+  #mathGraph { display: none; }
+  #modal { align-items: center; justify-content: center; }
+}
