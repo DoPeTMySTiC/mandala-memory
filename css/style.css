@@ -650,3 +650,9 @@ body { padding-bottom: calc(var(--music-bar-height) + 16px); }
 #pauseStats{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:60;width:min(680px,94vw);max-height:62vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.65)}
 #mathGraph{margin-bottom:84px}
 #modal{padding-bottom:96px}
+
+/* 2026-12-21 final gathered: solid blurred pause, graphs, mobile clear */
+#pauseStats{background:#06281d;color:#fff;border:2px solid gold;backdrop-filter:blur(8px)}
+body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #status{filter:blur(6px)}
+.pause-graph{display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;margin:6px 0}.pause-graph .bar{height:12px;background:#123;border-radius:8px;overflow:hidden}.pause-graph .bar i{display:block;height:100%;background:gold}
+@media(max-width:599px){#status{margin-top:8px}#math{margin-bottom:90px}#discountBar{margin-bottom:84px}}
