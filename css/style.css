@@ -645,3 +645,8 @@ body { padding-bottom: calc(var(--music-bar-height) + 16px); }
 #pauseStats h3{margin:2px 0 8px}.pause-stat{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:6px;border-top:1px solid rgba(255,215,0,.35)}
 #game,#launch{padding-bottom:110px}
 @media (min-width:600px) and (max-width:1100px) and (orientation:portrait){#discountBar{margin-bottom:74px}.exit-confirm-card{animation:none}}
+
+/* 2026-12-21 final tablet polish */
+#pauseStats{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:60;width:min(680px,94vw);max-height:62vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.65)}
+#mathGraph{margin-bottom:84px}
+#modal{padding-bottom:96px}
