@@ -656,3 +656,7 @@ body { padding-bottom: calc(var(--music-bar-height) + 16px); }
 body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #status{filter:blur(6px)}
 .pause-graph{display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;margin:6px 0}.pause-graph .bar{height:12px;background:#123;border-radius:8px;overflow:hidden}.pause-graph .bar i{display:block;height:100%;background:gold}
 @media(max-width:599px){#status{margin-top:8px}#math{margin-bottom:90px}#discountBar{margin-bottom:84px}}
+
+/* 2026-12-21 gathered mobile/tablet fixes */
+.pause-graph{grid-template-columns:110px 1fr 40px}.pause-graph span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:599px){#status{grid-template-columns:repeat(3,1fr)}#extraLifeBar,#discountBar{font-size:.82rem;margin-bottom:12px}#discountBar{margin-bottom:84px}}
