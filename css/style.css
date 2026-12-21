@@ -693,3 +693,5 @@ body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #
 /* shiftedTextGeneral */ .marquee{animation-duration:14s} #discountBar .marquee,#extraLifeBar .marquee{max-width:none} #pauseStats{overflow-y:auto} #status{position:relative;z-index:1}
 
 /* stabilize */ #pause{position:static!important;transform:none!important} #pauseStats{max-height:58vh} .pause-stat{display:flex;flex-wrap:wrap;gap:4px 10px} #status{margin-top:12px} .hud-chip strong{white-space:nowrap} #math button{margin:4px} #roomStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* finalDebug */ #extraLifeBar small{display:none} #status{padding-top:14px} #math{overflow:hidden}
