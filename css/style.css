@@ -665,4 +665,4 @@ body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #
 
 /* uiFix20261221 */ body{padding-top:44px} #status{margin-top:8px} #math{padding-bottom:56px} #extraLifeBar,#discountBar{position:relative;clear:both;margin:8px auto;max-width:96vw} .hud-chip strong{white-space:nowrap}
 
-/* hudTopFix */ #status{padding-top:10px} #discountBar{display:none}
+/* hudTopFix */ #status{padding-top:10px}
