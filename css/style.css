@@ -668,3 +668,5 @@ body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #
 /* hudTopFix */ #status{padding-top:10px}
 
 /* resumeVisible */ #pauseStats{max-height:52vh;overflow:auto} #pause{position:sticky;bottom:12px;z-index:50} #math .countdown{position:static}
+
+/* debugRound */ body{padding-top:56px} #pauseStats{max-height:38vh} #pause{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:99} #extraLifeBar{font-size:.78rem;line-height:1.25;overflow-wrap:anywhere} #math{padding-top:28px} .math-countdown,#mathCountdown{position:static!important;display:block;text-align:center}
