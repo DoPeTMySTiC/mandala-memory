@@ -664,3 +664,5 @@ body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #
 /* onlineOnlyLobbyCss */ #launch{max-width:560px;margin:auto;padding:12px} .logo{max-width:220px} #onlineRoom{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px} #roomStatus{flex-basis:100%} #status{white-space:nowrap;overflow-x:auto} #musicBar{position:sticky;top:0;z-index:5}
 
 /* uiFix20261221 */ body{padding-top:44px} #status{margin-top:8px} #math{padding-bottom:56px} #extraLifeBar,#discountBar{position:relative;clear:both;margin:8px auto;max-width:96vw} .hud-chip strong{white-space:nowrap}
+
+/* hudTopFix */ #status{padding-top:10px} #discountBar{display:none}
