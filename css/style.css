@@ -687,3 +687,5 @@ body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #
    tablet does not repaint it. If flicker remains on device, next step
    is his call: reduce/remove blur. */
 #pauseStats{will-change:transform;transform:translateX(-50%) translateZ(0)}
+
+/* marqueeRule */ .marquee{display:inline-block;white-space:nowrap;animation:shift 12s linear infinite alternate} @keyframes shift{from{transform:translateX(0)}to{transform:translateX(-35%)}} #extraLifeBar,#discountBar{overflow:hidden;white-space:nowrap} #pauseStats{max-height:62vh} .pause-stat{margin:6px 0}
