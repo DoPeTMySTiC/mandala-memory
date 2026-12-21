@@ -636,3 +636,6 @@ body { padding-bottom: calc(var(--music-bar-height) + 16px); }
   #mathGraph { display: none; }
   #modal { align-items: center; justify-content: center; }
 }
+
+/* 2026-12-21 tablet debug round 2: HUD digits stable, NFT text clear of music bar */
+@media (min-width:600px) and (max-width:1100px) and (orientation:portrait){#status .hud-chip strong{display:block;min-height:1.25em;font-variant-numeric:tabular-nums}#discountBar{padding-bottom:6px}#discountBar small{line-height:1.35}}
