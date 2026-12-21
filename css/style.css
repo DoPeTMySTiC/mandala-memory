@@ -670,3 +670,20 @@ body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #
 /* resumeVisible */ #pauseStats{max-height:52vh;overflow:auto} #pause{position:sticky;bottom:12px;z-index:50} #math .countdown{position:static}
 
 /* debugRound */ body{padding-top:56px} #pauseStats{max-height:38vh} #pause{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:99} #extraLifeBar{font-size:.78rem;line-height:1.25;overflow-wrap:anywhere} #math{padding-top:28px} .math-countdown,#mathCountdown{position:static!important;display:block;text-align:center}
+/* Prepared 2026-12-21, NOT pushed. Remaining from debug list after b10faf1.
+   b10faf1 covered: Resume/Pause fixed visible, HUD top padding,
+   math countdown static + padding, extra-life wrap, pause stats height.
+   Not covered: (5) lobby keyboard overlap, (6) tablet Pause flicker. */
+
+/* 5. Lobby: give the page room to scroll above the keyboard and keep
+   the room status on its own full-width line under the inputs. */
+#launch{padding-bottom:48vh}
+#launch input,#launch select{scroll-margin-top:72px;scroll-margin-bottom:24px}
+#onlineRoom{align-items:center}
+#roomStatus{flex-basis:100%;text-align:center;min-height:1.4em}
+
+/* 6. Tablet Pause flicker: keep Ioannis's blurred board + solid panel,
+   but put the panel on its own compositing layer so the overloaded
+   tablet does not repaint it. If flicker remains on device, next step
+   is his call: reduce/remove blur. */
+#pauseStats{will-change:transform;transform:translateX(-50%) translateZ(0)}
