@@ -704,3 +704,11 @@ body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #
 
 /* finishMissing */ body{padding-top:72px} #extraLifeBar{height:28px} #math{margin-top:52px} #roomStatus .marquee{animation:shift 10s linear infinite alternate}
 /* fixList */ #hud{top:64px} .controls{justify-content:space-evenly} #pauseStats{top:120px} #extraLifeBar .marquee{white-space:nowrap} #math{clear:both}
+/* properLayout */
+#status{margin-top:84px!important;padding-top:18px!important}
+.game-controls{display:flex!important;justify-content:space-evenly!important;gap:16px!important;position:sticky;top:8px;z-index:40}
+#pausedBadge{position:static!important;display:block;margin:12px auto}
+#pauseStats{margin-top:16px!important;max-height:55vh;overflow:auto}
+#extraLifeBar{height:34px;overflow:hidden}
+#extraLifeBar .marquee{animation:none}
+#math{margin-top:24px!important;position:relative;z-index:25}
