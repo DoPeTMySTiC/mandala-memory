@@ -697,3 +697,5 @@ body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #
 /* finalDebug */ #extraLifeBar small{display:none} #status{padding-top:14px} #math{overflow:hidden}
 
 /* pauseLocked */ body.paused #board{filter:blur(8px);pointer-events:none} #pauseStats{position:relative;z-index:20} #pause{position:sticky!important;bottom:8px;z-index:30;background:#173d2a}
+
+/* pausePlace */ #pause{margin:8px auto;display:block} #pauseStats h3{padding-top:28px}
