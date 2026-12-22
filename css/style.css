@@ -695,3 +695,5 @@ body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #
 /* stabilize */ #pause{position:static!important;transform:none!important} #pauseStats{max-height:58vh} .pause-stat{display:flex;flex-wrap:wrap;gap:4px 10px} #status{margin-top:12px} .hud-chip strong{white-space:nowrap} #math button{margin:4px} #roomStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* finalDebug */ #extraLifeBar small{display:none} #status{padding-top:14px} #math{overflow:hidden}
+
+/* pauseLocked */ body.paused #board{filter:blur(8px);pointer-events:none} #pauseStats{position:relative;z-index:20} #pause{position:sticky!important;bottom:8px;z-index:30;background:#173d2a}

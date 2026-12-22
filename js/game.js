@@ -142,7 +142,7 @@ document.addEventListener('click',e=>{if(!onlineRoom||remoteApplying)return;cons
 const _goLounge=goToLounge;goToLounge=function(){onlineRoom=null;onlineSeen=0;isOnlineHost=false;document.getElementById('players').value='1';_goLounge()};
 
 // pauseSync both devices
-const _pauseBtn=document.getElementById('pause');_pauseBtn.addEventListener('click',()=>{if(onlineRoom&&!remoteApplying)onlineSend({type:'pause',paused,by:myOnlineName})});
+const _pauseBtn=document.getElementById('pause');_pauseBtn.addEventListener('click',()=>{if(onlineRoom&&!remoteApplying)onlineSend({type:'pause',paused,by:myOnlineName,pid:window.pauseId})});
 
 _pauseBtn.addEventListener('click',e=>{if(onlineRoom&&paused&&window.pauseBy&&window.pauseBy!==myOnlineName&&!remoteApplying){e.stopImmediatePropagation();e.preventDefault()}},true);
 
@@ -153,3 +153,4 @@ document.getElementById('pause').addEventListener('click',()=>{if(onlineRoom&&!r
 const _confirmExit=document.getElementById('confirmExit');
 _confirmExit.addEventListener('click',()=>{if(onlineRoom&&paused&&window.pauseBy===myOnlineName)onlineSend({type:'pause',paused:false,by:myOnlineName})},true);
 _confirmExit.addEventListener('click',()=>{if(onlineRoom)onlineSend({type:'exit'})},true);
+window.pauseId=0;_pauseBtn.addEventListener('click',()=>{if(!remoteApplying&&paused)window.pauseId=Date.now()});
