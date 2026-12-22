@@ -701,3 +701,5 @@ body:has(#pauseStats:not([hidden])) #board,body:has(#pauseStats:not([hidden])) #
 /* pausePlace */ #pause{margin:8px auto;display:block} #pauseStats h3{padding-top:28px}
 
 /* balance */ #roomStatus{display:block;border:1px solid #7fd8a4;border-radius:16px;padding:8px;overflow:hidden;white-space:nowrap} #pauseStats{margin-top:44px} .controls{display:flex;justify-content:space-evenly;gap:12px}
+
+/* finishMissing */ body{padding-top:72px} #extraLifeBar{height:28px} #math{margin-top:52px} #roomStatus .marquee{animation:shift 10s linear infinite alternate}
