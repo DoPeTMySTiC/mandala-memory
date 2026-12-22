@@ -712,3 +712,4 @@ body{padding-top:16px!important}
 /* neonShift */ #roomStatus{overflow:hidden;white-space:nowrap} #roomStatus span{display:inline-block;animation:neonShift 10s linear infinite} @keyframes neonShift{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
 
 /* neonProper */ #roomStatus span{animation:neonProper 8s ease-in-out infinite alternate} @keyframes neonProper{0%,20%{transform:translateX(0)}80%,100%{transform:translateX(-35%)}} #roomStatus.flash{animation:flashBox .6s} @keyframes flashBox{50%{background:#7fd8a4}} #roomStatus.golden{border-color:gold;color:gold}
+/* pauseExitNoOverlap */ .game-controls{position:static!important;display:flex!important;justify-content:space-evenly!important;gap:24px!important} #pause{position:static!important;transform:none!important;margin:0!important}
