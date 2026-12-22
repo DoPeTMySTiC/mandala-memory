@@ -709,3 +709,4 @@ body{padding-top:16px!important}
 #math{position:fixed!important;bottom:72px;left:50%;transform:translateX(-50%);z-index:60}
 #extraLifeBar{overflow:hidden;height:34px}
 #extraLifeBar .marquee{animation:shift 12s linear infinite alternate}
+/* neonShift */ #roomStatus{overflow:hidden;white-space:nowrap} #roomStatus span{display:inline-block;animation:neonShift 10s linear infinite} @keyframes neonShift{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
