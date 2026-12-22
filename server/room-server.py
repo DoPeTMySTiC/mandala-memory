@@ -22,6 +22,7 @@ class H(BaseHTTPRequestHandler):
   r=rooms.get(d.get('room',''))
   if not r:return self.sendj({'error':'room not found'},404)
   if a=='join':
+   if d.get('name','Player')[:24].casefold() in [x.casefold() for x in r['players']]:return self.sendj({'error':'username already in room — change username or join another room'},409)
    if len(r['players'])>=4:return self.sendj({'error':'room full'},409)
    r['players'].append(d.get('name','Player')[:24])
   elif a=='event':r['events'].append({'from':d.get('name'),'event':d.get('event'),'at':time.time()})
