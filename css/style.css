@@ -732,3 +732,18 @@ body{padding-top:16px!important}
 #math{z-index:80!important}
 #math button{pointer-events:auto!important}
 body:has(#math:not([hidden])) #pauseStats{max-height:34vh}
+
+/* pauseOnly20261223 */
+.game-controls{display:flex!important;justify-content:center!important;align-items:center}
+#pause{margin:0 auto!important}
+#pause[hidden]{display:none!important}
+#pauseActions{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:95;display:flex;gap:24px;justify-content:center;background:rgba(10,30,20,.94);padding:10px 14px;border-radius:24px;border:1px solid gold}
+#pauseActions[hidden]{display:none!important}
+#pauseActions button{min-width:104px;font-weight:700}
+#pauseStats{max-height:calc(100dvh - 190px)!important;overflow-y:auto!important;padding-bottom:18px}
+#mathGraph{display:block!important;max-height:none!important;overflow:visible!important}
+#extraLifeBar,#roomStatus{white-space:normal!important;overflow:visible!important;height:auto!important;text-overflow:clip!important;line-height:1.35}
+#extraLifeBar .marquee,#roomStatus span{animation:none!important;transform:none!important;white-space:normal!important;display:inline!important}
+#status{padding-top:16px!important;overflow:visible!important}
+#status .hud-chip{overflow:visible!important}
+#status .hud-chip strong{transition:none!important;text-shadow:none!important}
