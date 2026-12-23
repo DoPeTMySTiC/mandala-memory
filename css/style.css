@@ -742,8 +742,14 @@ body:has(#math:not([hidden])) #pauseStats{max-height:34vh}
 #pauseActions button{min-width:104px;font-weight:700}
 #pauseStats{max-height:calc(100dvh - 190px)!important;overflow-y:auto!important;padding-bottom:18px}
 #mathGraph{display:block!important;max-height:none!important;overflow:visible!important}
-#extraLifeBar,#roomStatus{white-space:normal!important;overflow:visible!important;height:auto!important;text-overflow:clip!important;line-height:1.35}
-#extraLifeBar .marquee,#roomStatus span{animation:none!important;transform:none!important;white-space:normal!important;display:inline!important}
+#extraLifeBar,#roomStatus{white-space:nowrap!important;overflow:hidden!important;height:auto!important;text-overflow:clip!important;line-height:1.35;text-align:left}
+#extraLifeBar .marquee,#roomStatus span{display:inline-block!important;white-space:nowrap!important;will-change:transform}
+#extraLifeBar.neon-on .marquee,#roomStatus.neon-on span{animation:neonShiftPx 10s ease-in-out infinite alternate}
+@keyframes neonShiftPx{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(var(--neon-shift,0px))}}
+#exitConfirm{z-index:200!important}
+body:has(#exitConfirm:not([hidden])) #pauseActions{display:none!important}
 #status{padding-top:16px!important;overflow:visible!important}
 #status .hud-chip{overflow:visible!important}
 #status .hud-chip strong{transition:none!important;text-shadow:none!important}
+
+/* neonShiftFix20261223 */
