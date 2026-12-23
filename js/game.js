@@ -161,3 +161,7 @@ _confirmExit.addEventListener('click',()=>{if(onlineRoom)onlineSend({type:'exit'
 window.pauseId=0;_pauseBtn.addEventListener('click',()=>{if(!remoteApplying&&paused)window.pauseId=Date.now()});
 
 // pauseOnly20261223 marker
+
+// neonShiftFix20261223: shift only overflowing ticker/room text, full travel
+function __neonFit(el){if(!el)return;const span=el.querySelector('span');if(!span)return;span.style.animation='none';const over=span.scrollWidth-el.clientWidth;span.style.animation='';if(over>4){el.style.setProperty('--neon-shift',(-over-8)+'px');el.classList.add('neon-on')}else{el.classList.remove('neon-on');el.style.removeProperty('--neon-shift')}}
+setInterval(()=>{__neonFit(document.getElementById('extraLifeBar'));__neonFit(document.getElementById('roomStatus'))},1000);
