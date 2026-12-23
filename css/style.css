@@ -723,3 +723,12 @@ body{padding-top:16px!important}
 #extraLifeBar .marquee,#roomStatus span{display:inline-block;white-space:nowrap;will-change:transform;animation:neonFull 12s ease-in-out infinite alternate}
 @keyframes neonFull{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(min(0px,calc(92vw - 100%)))}}
 #mathGraph svg{width:100%;height:auto;display:block}
+
+/* finalPolish20261223 exit pause-math hud */
+#status .hud-chip{min-width:0;overflow:hidden}
+#status .hud-chip strong{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:none;transition:none}
+#status .hud-chip small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:599px){#status .hud-chip{padding:6px 3px}#status .hud-chip strong{font-size:14px}#status .hud-chip small{font-size:10px;letter-spacing:.02em}}
+#math{z-index:80!important}
+#math button{pointer-events:auto!important}
+body:has(#math:not([hidden])) #pauseStats{max-height:34vh}
