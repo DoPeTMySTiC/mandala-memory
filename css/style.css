@@ -715,3 +715,11 @@ body{padding-top:16px!important}
 /* pauseExitNoOverlap */ .game-controls{position:static!important;display:flex!important;justify-content:space-evenly!important;gap:24px!important} #pause{position:static!important;transform:none!important;margin:0!important}
 
 /* controlsVisible */ .game-controls{position:sticky!important;bottom:12px;z-index:80;background:rgba(10,30,20,.92);padding:10px;border-radius:24px}
+
+/* debugFix20261223 ticker room hud graph */
+#status{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible!important;white-space:normal!important;gap:6px}
+#status .hud-chip{min-width:0}
+#extraLifeBar,#roomStatus{overflow:hidden!important;white-space:nowrap!important;text-align:left}
+#extraLifeBar .marquee,#roomStatus span{display:inline-block;white-space:nowrap;will-change:transform;animation:neonFull 12s ease-in-out infinite alternate}
+@keyframes neonFull{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(min(0px,calc(92vw - 100%)))}}
+#mathGraph svg{width:100%;height:auto;display:block}
