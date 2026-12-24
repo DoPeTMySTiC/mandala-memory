@@ -781,3 +781,12 @@ body.paused #turnOverlay{display:none!important}
 #pauseStats p{margin-bottom:110px}
 #roomStatus{white-space:normal!important;overflow:visible!important}
 #roomStatus span{animation:none!important}
+
+/* watchHeartMath20261224 */
+#livesWarning{align-content:start!important;padding-top:72px!important;background:transparent!important}
+#livesWarning .warn-heart{font-size:72px!important}
+#math{font-family:'Arial Black',system-ui,sans-serif!important;background:linear-gradient(135deg,#2b0057,#003b2f)!important;border:3px solid #ffd700!important;box-shadow:0 0 24px #ff00aa,0 0 12px #00ffcc!important;overflow:hidden!important}
+#math,#math *{font-weight:900!important}
+#math h2,#math h3,#math .question,#math strong{background:linear-gradient(90deg,#ffe600,#ff2ea6,#00e5ff,#7CFC00);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-size:clamp(28px,8vw,44px)!important;line-height:1.1;text-align:center;max-width:100%;overflow:hidden}
+#math button{font-size:clamp(20px,6vw,30px)!important;background:linear-gradient(135deg,#ffd700,#ff2ea6)!important;color:#16001f!important;border:2px solid #fff!important}
+body.viewer .card,body.viewer #math button{pointer-events:none!important;opacity:.92}
