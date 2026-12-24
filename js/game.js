@@ -19,7 +19,7 @@ function scheduleMath(){clearMathTimer();syncMathButtons();if(!mathActive)return
 function cancelMath(){mathGeneration++;clearMathTimer();mathActive=false;mathFinish=null;mathRemaining=0;const box=document.getElementById('math');if(box)box.hidden=true;syncMathButtons()}
 function hideTurnOverlay(){clearTimeout(turnOverlayTimer);turnOverlayTimer=null;turnOverlayActive=false;if(turnOverlay){turnOverlay.hidden=true;turnOverlay.classList.remove('show');turnOverlay.classList.remove('winner')}}
 function showOverlayGraphic(opts){if(!turnOverlay){if(opts.done)opts.done();return}turnKicker.innerHTML=opts.kicker;turnWord.textContent=opts.word;turnNumber.textContent=opts.number;turnSuffix.textContent=opts.suffix||'';turnOverlay.style.setProperty('--turn-color',opts.color);turnOverlay.setAttribute('aria-label',opts.label);turnOverlay.classList.toggle('winner',!!opts.winner);turnOverlay.hidden=false;turnOverlay.classList.remove('show');void turnOverlay.offsetWidth;turnOverlay.classList.add('show');turnOverlayActive=true;lock=true;beep(opts.beep||660);clearTimeout(turnOverlayTimer);turnOverlayTimer=setTimeout(()=>{hideTurnOverlay();if(opts.done)opts.done();else if(!over&&document.getElementById('modal').hidden){lock=false;update()}},3000)}
-function showTurnOverlay(){if(scores.length<2||over||!turnOverlay||!document.getElementById('modal').hidden)return;const n=turn+1;showOverlayGraphic({kicker:'&#10022; YOUR TURN &#10022;',word:(playerNames[turn]||'PLAYER').toUpperCase(),number:'',suffix:'',color:turnColors[(n-1)%turnColors.length],label:(playerNames[turn]||('Player '+n))+', your turn',beep:500+n*60})}
+function showTurnOverlay(){if(scores.length<2||over||paused||!turnOverlay||!document.getElementById('modal').hidden)return;const n=turn+1;showOverlayGraphic({kicker:'&#10022; YOUR TURN &#10022;',word:(playerNames[turn]||'PLAYER').toUpperCase(),number:'',suffix:'',color:turnColors[(n-1)%turnColors.length],label:(playerNames[turn]||('Player '+n))+', your turn',beep:500+n*60})}
 function winnerIndex(){if(!scores.length)return null;const best=Math.max(...scores);const tied=scores.map((v,i)=>v===best?i:null).filter(v=>v!==null);return tied.length===1?tied[0]:tied}
 function showWinnerGraphic(done){const w=winnerIndex();if(w===null){done();return}if(Array.isArray(w)){showOverlayGraphic({kicker:'&#10022; DRAW &#10022;',word:'PLAYERS',number:w.map(i=>i+1).join(' · '),suffix:'TIED!',color:'#ffd700',label:'Draw, players '+w.map(i=>i+1).join(' and ')+' tied',winner:true,beep:880,done});return}showOverlayGraphic({kicker:'&#10022; WINNER &#10022;',word:(playerNames[w]||'PLAYER').toUpperCase(),number:'',suffix:'WINS!',color:turnColors[w%turnColors.length],label:'Player '+(w+1)+' wins',winner:true,beep:880,done})}
 function endWithWinner(modalText,statusText){cancelMath();over=true;clearInterval(timer);save();update();document.getElementById('modalText').textContent=modalText;document.getElementById('watch').hidden=true;lock=true;showWinnerGraphic(()=>{showModal()})}
@@ -34,12 +34,12 @@ function settingsSummary(s){return s?('Settings: '+s.players+' player'+(s.player
 function mathGraphSVG(stats){
   const data=(stats&&stats.length)?stats:[{correct:0,wrong:0}];
   const max=Math.max(1,...data.flatMap(d=>[d.correct||0,d.wrong||0]));
-  const rowH=34,H=18+data.length*rowH*2,W=520,labelW=86,barMax=W-labelW-52;
+  const rowH=34,H=18+data.length*rowH*2,W=520,labelW=118,barMax=W-labelW-52;
   let rows='';
   data.forEach((d,i)=>{
     const y=10+i*rowH*2;
     const cw=Math.round(barMax*(d.correct||0)/max), ww=Math.round(barMax*(d.wrong||0)/max);
-    rows+=`<text x="0" y="${y+16}" fill="#fff" font-size="14">${(playerNames[i]||('Player '+(i+1))).slice(0,10)}</text>`
+    rows+=`<text x="0" y="${y+16}" fill="#fff" font-size="14">${(playerNames[i]||('Player '+(i+1))).slice(0,14)}</text>`
       +`<rect x="${labelW}" y="${y}" width="${cw}" height="14" rx="4" fill="#7bc47f"></rect><text x="${labelW+cw+6}" y="${y+12}" fill="#b9f6ca" font-size="13">✓ ${d.correct||0}</text>`
       +`<rect x="${labelW}" y="${y+rowH-14}" width="${ww}" height="14" rx="4" fill="#e57373"></rect><text x="${labelW+ww+6}" y="${y+rowH-2}" fill="#ffcdd2" font-size="13">✗ ${d.wrong||0}</text>`;
   });
