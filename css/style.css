@@ -764,3 +764,5 @@ body:has(#exitConfirm:not([hidden])) #pauseActions{display:none!important}
 #livesWarning strong{font-size:28px;letter-spacing:.04em}
 @keyframes heartCrack{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.14) rotate(3deg)}}
 @keyframes heartExplode{0%,100%{transform:scale(1)}50%{transform:scale(1.35) rotate(4deg)}}
+
+/* coverOnly20261224 */ .card .token,.card .wm-name{display:none!important}
