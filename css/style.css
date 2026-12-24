@@ -774,3 +774,10 @@ body.paused #turnOverlay{display:none!important}
 #extraLifeBar .marquee{animation:neonFull 16s ease-in-out infinite alternate!important}
 #mathGraph{overflow:visible!important}
 @media(min-width:700px){#board{width:min(92vw,760px)!important;margin-inline:auto}#status{width:min(92vw,760px);margin-inline:auto}}
+
+/* debugBatch2_20261224 */
+#status .hud-chip strong{font-size:clamp(10px,3vw,15px)!important}
+#mathGraph{max-height:none!important;overflow:visible!important}
+#pauseStats p{margin-bottom:110px}
+#roomStatus{white-space:normal!important;overflow:visible!important}
+#roomStatus span{animation:none!important}
