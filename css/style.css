@@ -766,3 +766,11 @@ body:has(#exitConfirm:not([hidden])) #pauseActions{display:none!important}
 @keyframes heartExplode{0%,100%{transform:scale(1)}50%{transform:scale(1.35) rotate(4deg)}}
 
 /* coverOnly20261224 */ .card .token,.card .wm-name{display:none!important}
+
+/* debugBatch20261224 */
+body.paused #turnOverlay{display:none!important}
+#pauseStats{padding-bottom:96px!important;box-sizing:border-box}
+#status .hud-chip strong{font-size:clamp(11px,3.4vw,16px)!important;white-space:normal!important;overflow:visible!important;word-break:break-word;line-height:1.15}
+#extraLifeBar .marquee{animation:neonFull 16s ease-in-out infinite alternate!important}
+#mathGraph{overflow:visible!important}
+@media(min-width:700px){#board{width:min(92vw,760px)!important;margin-inline:auto}#status{width:min(92vw,760px);margin-inline:auto}}
